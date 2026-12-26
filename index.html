@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>دیجی‌ابزار | ابزارهای آنلاین دیجیتال رایگان</title>
   <meta id="metaDesc" name="description" content="ابزارهای آنلاین رایگان: ساخت QR کد، فشرده‌سازی عکس، تبدیل PDF به Word، محاسبه سن، قسط وام، مبدل واحد و مقالات آموزشی." />
-  <link id="canonicalLink" rel="canonical" href="https://digiabzar.ir/" />
+  <link id="canonicalLink" rel="canonical" href="https://nocturne-thevoid.github.io/" />
 
   <!-- Open Graph -->
   <meta id="ogTitle" property="og:title" content="دیجی‌ابزار | ابزارهای آنلاین دیجیتال" />
@@ -13,16 +13,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
 
-  <!-- Favicon + Manifest + Theme -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="manifest" href="/manifest.json" />
+  <!-- آیکن درون‌خطی برای جلوگیری از خطای 404 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E🧰%3C/text%3E%3C/svg%3E" />
   <meta name="theme-color" content="#2563eb" />
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
 
-  <!-- QR Library -->
+  <!-- کتابخانه QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <!-- فونت وزیرمتن -->
@@ -46,6 +45,16 @@
     .article-body ul { list-style: disc; padding-right: 1.5rem; margin-bottom: 1rem; line-height: 2; }
   </style>
 
+  <!-- اگر از ریدایرکت قدیمی ?/tools/qr آمده باشد، به هش تبدیل می‌کند -->
+  <script>
+    (function () {
+      if (location.search && location.search.indexOf('?/') === 0) {
+        var p = location.search.slice(2);
+        history.replaceState(null, '', location.pathname + '#/' + p + location.hash);
+      }
+    })();
+  </script>
+
   <script id="jsonLd" type="application/ld+json">{}</script>
 </head>
 <body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors">
@@ -53,16 +62,16 @@
   <!-- هدر -->
   <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-900/90">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-      <a href="/" class="flex items-center gap-2 text-lg font-bold">
+      <a href="#/" class="flex items-center gap-2 text-lg font-bold">
         <span class="text-2xl">🧰</span>
         <span>دیجی‌ابزار</span>
       </a>
 
       <div class="flex items-center gap-3 md:gap-5 text-sm">
-        <a href="/" class="hover:text-blue-600">خانه</a>
-        <a href="/#support" class="hover:text-blue-600">حمایت از ما</a>
-        <a href="/#blog" class="hover:text-blue-600">مقالات</a>
-        <a href="/#about" class="hidden sm:inline hover:text-blue-600">درباره ما</a>
+        <a href="#/" class="hover:text-blue-600">خانه</a>
+        <button type="button" onclick="goHomeAndScroll('support')" class="hover:text-blue-600">حمایت از ما</button>
+        <button type="button" onclick="goHomeAndScroll('blog')" class="hover:text-blue-600">مقالات</button>
+        <button type="button" onclick="goHomeAndScroll('about')" class="hidden sm:inline hover:text-blue-600">درباره ما</button>
         <button id="themeBtn" title="تغییر تم"
                 class="rounded-lg border border-gray-200 px-2 py-1 text-xs dark:border-gray-700">
           🌙
@@ -84,7 +93,7 @@
             QR بساز، عکس را فشرده کن، PDF را به Word تبدیل کن، سن و قسط حساب کن — همه در مرورگر خودت و بدون ارسال فایل به سرور.
           </p>
           <div class="mx-auto mt-8 max-w-md">
-            <input id="searchInput" type="search" placeholder="جستجوی ابزار یا مقاله... مثلاً QR یا PDF"
+            <input id="searchInput" type="search" placeholder="جستجوی ابزار... مثلاً QR یا PDF"
                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm dark:border-gray-700 dark:bg-gray-900" />
           </div>
         </div>
@@ -102,7 +111,7 @@
         <div id="toolGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
 
-      <!-- ================= بخش حمایت مالی (بالا آمد) ================= -->
+      <!-- بخش حمایت مالی (بالا) -->
       <section id="support" class="mx-auto max-w-4xl px-4 py-6">
         <div class="rounded-3xl border-2 border-blue-200 bg-gradient-to-l from-blue-50 via-indigo-50 to-white p-6 shadow-sm dark:border-blue-900 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 md:p-8">
           <div class="mb-4 flex items-center gap-3">
@@ -127,7 +136,7 @@
           </div>
 
           <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            شماره کارت به نام صاحب سایت — ممنون از محبتت 🌹
+            ممنون از حمایت و همراهی شما 🌹
           </p>
         </div>
       </section>
@@ -303,12 +312,9 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* ================= رهگیری رویداد ساده ================= */
     function trackEvent(name, params = {}) {
       console.log('[Track]', name, params);
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', name, params);
-      }
+      if (typeof window.gtag === 'function') window.gtag('event', name, params);
     }
 
     /* ================= دیتای ابزارها ================= */
@@ -394,7 +400,7 @@
             <li>اشتراک‌گذاری شماره وای‌فای مهمان بدون گفتن رمز</li>
           </ul>
           <h2>چطور در دیجی‌ابزار QR بسازیم؟</h2>
-          <p>کافی است وارد صفحه <a href="/tools/qr" class="text-blue-600 underline">تولید QR کد</a> شوی، لینک یا متن را وارد کنی و دکمه بساز را بزنی. سپس تصویر PNG را دانلود کن و در طراحی خودت استفاده کن.</p>
+          <p>کافی است وارد صفحه <a href="#/tools/qr" class="text-blue-600 underline">تولید QR کد</a> شوی، لینک یا متن را وارد کنی و دکمه بساز را بزنی. سپس تصویر PNG را دانلود کن و در طراحی خودت استفاده کن.</p>
           <h2>نکات مهم برای اسکن راحت</h2>
           <ul>
             <li>QR را روی پس‌زمینه سفید یا روشن قرار بده تا کنتراست کافی داشته باشد.</li>
@@ -418,7 +424,7 @@
           <h2>کیفیت چند درصد مناسب است؟</h2>
           <p>برای وب، کیفیت ۷۰ تا ۸۰ درصد معمولاً بهترین تعادل بین حجم و کیفیت است. برای چاپ، بالاتر بگذار.</p>
           <h2>ابزار آنلاین دیجی‌ابزار</h2>
-          <p>در صفحه <a href="/tools/image" class="text-blue-600 underline">فشرده‌سازی عکس</a> فایل را انتخاب کن، کیفیت و حداکثر عرض را تنظیم کن و نسخه سبک‌تر را دانلود کن. همه پردازش‌ها در مرورگر خودت انجام می‌شود.</p>
+          <p>در صفحه <a href="#/tools/image" class="text-blue-600 underline">فشرده‌سازی عکس</a> فایل را انتخاب کن، کیفیت و حداکثر عرض را تنظیم کن و نسخه سبک‌تر را دانلود کن. همه پردازش‌ها در مرورگر خودت انجام می‌شود.</p>
         `
       },
       {
@@ -436,7 +442,7 @@
           <h2>چرا فونت فارسی ممکن است جابه‌جا شود؟</h2>
           <p>در PDF راست‌به‌چپ، ترتیب حروف گاهی به‌صورت بصری ذخیره می‌شود. بعد از تبدیل، در Word فونت را به یک فونت فارسی مثل B Nazanin یا Vazirmatn تغییر بده تا چیدمان مرتب شود.</p>
           <h2>استفاده از ابزار</h2>
-          <p>وارد صفحه <a href="/tools/pdf" class="text-blue-600 underline">تبدیل PDF به Word</a> شو، فایل را انتخاب کن و فایل Word را دانلود کن. هیچ فایلی به سرور ارسال نمی‌شود.</p>
+          <p>وارد صفحه <a href="#/tools/pdf" class="text-blue-600 underline">تبدیل PDF به Word</a> شو، فایل را انتخاب کن و فایل Word را دانلود کن. هیچ فایلی به سرور ارسال نمی‌شود.</p>
         `
       }
     ];
@@ -450,8 +456,12 @@
     const searchInput = document.getElementById('searchInput');
 
     function renderTools(list) {
+      if (!list.length) {
+        toolGrid.innerHTML = '<p class="col-span-full text-sm text-gray-500">ابزاری با این عنوان پیدا نشد.</p>';
+        return;
+      }
       toolGrid.innerHTML = list.map(t => `
-        <a href="/tools/${t.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+        <a href="#/tools/${t.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
           <div class="mb-4 flex items-start justify-between">
             <span class="text-3xl">${t.icon}</span>
             <span class="rounded-full bg-green-50 px-2 py-1 text-xs text-green-700 dark:bg-green-900/40 dark:text-green-300">فعال</span>
@@ -464,7 +474,7 @@
 
     function renderArticles() {
       blogGrid.innerHTML = ARTICLES.map(a => `
-        <a href="/blog/${a.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+        <a href="#/blog/${a.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
           <div class="mb-3 text-xs text-gray-500 dark:text-gray-400">${a.date}</div>
           <h3 class="mb-2 font-bold">${a.title}</h3>
           <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">${a.excerpt}</p>
@@ -486,45 +496,66 @@
       renderTools(filtered);
     });
 
+    /* ================= پیمایش به بخش‌های صفحه اصلی ================= */
+    function goHomeAndScroll(id) {
+      const doScroll = () => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (location.hash && location.hash !== '#/') {
+        location.hash = '#/';
+        setTimeout(doScroll, 120);
+      } else {
+        doScroll();
+      }
+    }
+
     /* ================= کپی شماره کارت ================= */
     const copyCardBtn = document.getElementById('copyCardBtn');
     const donateCard = document.getElementById('donateCard');
     copyCardBtn.addEventListener('click', () => {
       const rawCard = (donateCard.dataset.card || donateCard.textContent).replace(/\s+/g, '');
-      navigator.clipboard.writeText(rawCard).then(() => {
+      const done = () => {
         copyCardBtn.textContent = 'کپی شد ✓';
         trackEvent('donate_copy');
         setTimeout(() => copyCardBtn.textContent = 'کپی شماره کارت', 1800);
-      }).catch(() => {
-        // Fallback برای مرورگرهای قدیمی
-        const ta = document.createElement('textarea');
-        ta.value = rawCard;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        copyCardBtn.textContent = 'کپی شد ✓';
-        setTimeout(() => copyCardBtn.textContent = 'کپی شماره کارت', 1800);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rawCard).then(done).catch(() => fallbackCopy(rawCard, done));
+      } else {
+        fallbackCopy(rawCard, done);
+      }
     });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      cb();
+    }
 
     /* ================= سئو داینامیک ================= */
     function updateSEO(pageType, item = null) {
+      const origin = location.origin;
+      const basePath = location.pathname.replace(/index\.html$/, '');
+      const baseUrl = origin + basePath;
       const baseTitle = 'دیجی‌ابزار | ابزارهای آنلاین دیجیتال رایگان';
       const baseDesc = 'ابزارهای آنلاین رایگان: QR کد، فشرده‌سازی عکس، PDF به Word، محاسبه سن، قسط وام، مبدل واحد و مقالات آموزشی.';
-      const origin = location.origin;
 
       if (!item) {
         document.title = baseTitle;
         document.getElementById('metaDesc').content = baseDesc;
         document.getElementById('ogTitle').content = baseTitle;
         document.getElementById('ogDesc').content = baseDesc;
-        document.getElementById('canonicalLink').href = `${origin}/`;
+        document.getElementById('canonicalLink').href = baseUrl;
         document.getElementById('jsonLd').textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "دیجی‌ابزار",
-          "url": `${origin}/`,
+          "url": baseUrl,
           "inLanguage": "fa-IR",
           "description": baseDesc
         });
@@ -536,7 +567,7 @@
         document.getElementById('metaDesc').content = item.desc;
         document.getElementById('ogTitle').content = item.seoTitle;
         document.getElementById('ogDesc').content = item.desc;
-        document.getElementById('canonicalLink').href = `${origin}/tools/${item.slug}`;
+        document.getElementById('canonicalLink').href = `${baseUrl}#/tools/${item.slug}`;
         document.getElementById('jsonLd').textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
@@ -547,7 +578,7 @@
               "operatingSystem": "Any",
               "inLanguage": "fa-IR",
               "description": item.desc,
-              "url": `${origin}/tools/${item.slug}`,
+              "url": `${baseUrl}#/tools/${item.slug}`,
               "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" }
             },
             {
@@ -565,20 +596,20 @@
         document.getElementById('metaDesc').content = item.seoDesc;
         document.getElementById('ogTitle').content = item.seoTitle;
         document.getElementById('ogDesc').content = item.seoDesc;
-        document.getElementById('canonicalLink').href = `${origin}/blog/${item.slug}`;
+        document.getElementById('canonicalLink').href = `${baseUrl}#/blog/${item.slug}`;
         document.getElementById('jsonLd').textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           "headline": item.title,
           "description": item.seoDesc,
           "inLanguage": "fa-IR",
-          "url": `${origin}/blog/${item.slug}`,
+          "url": `${baseUrl}#/blog/${item.slug}`,
           "author": { "@type": "Person", "name": "نیما فتوت" }
         });
       }
     }
 
-    /* ================= روتر ================= */
+    /* ================= روتر هش (ضد 404 در گیت‌هاب) ================= */
     const viewHome = document.getElementById('view-home');
     const viewTool = document.getElementById('view-tool');
     const viewArticle = document.getElementById('view-article');
@@ -596,14 +627,12 @@
     const articleToolLink = document.getElementById('articleToolLink');
 
     function parseRoute() {
-      const path = location.pathname.replace(/^\/|\/$/g, '');
-      if (path.startsWith('tools/')) return { type: 'tool', slug: path.split('/')[1] };
-      if (path.startsWith('blog/')) return { type: 'article', slug: path.split('/')[1] };
-      if (path === 'blog') return { type: 'blogList', slug: '' };
-
-      const hash = location.hash.replace(/^#\/?/, '');
-      if (hash.startsWith('tools/')) return { type: 'tool', slug: hash.split('/')[1] };
-      if (hash.startsWith('blog/')) return { type: 'article', slug: hash.split('/')[1] };
+      const raw = location.hash.replace(/^#\/?/, '').split('?')[0];
+      if (!raw || raw === '/') return { type: 'home', slug: '' };
+      if (raw.startsWith('tools/')) return { type: 'tool', slug: raw.split('/')[1] };
+      if (raw.startsWith('blog/')) return { type: 'article', slug: raw.split('/')[1] };
+      if (toolMap[raw]) return { type: 'tool', slug: raw };
+      if (articleMap[raw]) return { type: 'article', slug: raw };
       return { type: 'home', slug: '' };
     }
 
@@ -618,7 +647,7 @@
         const tool = toolMap[route.slug];
         viewTool.classList.remove('hidden');
 
-        breadcrumb.innerHTML = `<a href="/" class="hover:text-blue-600">خانه</a> / <span>${tool.title}</span>`;
+        breadcrumb.innerHTML = `<a href="#/" class="hover:text-blue-600">خانه</a> / <span>${tool.title}</span>`;
         toolTitle.textContent = tool.title;
         toolDesc.textContent = tool.desc;
 
@@ -637,7 +666,7 @@
 
         const others = TOOLS.filter(t => t.slug !== route.slug).slice(0, 3);
         relatedTools.innerHTML = others.map(t => `
-          <a href="/tools/${t.slug}" class="block rounded-xl border bg-white p-4 text-sm hover:shadow dark:border-gray-800 dark:bg-gray-900">
+          <a href="#/tools/${t.slug}" class="block rounded-xl border bg-white p-4 text-sm hover:shadow dark:border-gray-800 dark:bg-gray-900">
             <span class="text-xl">${t.icon}</span>
             <div class="mt-2 font-bold">${t.title}</div>
             <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">${t.desc}</div>
@@ -655,7 +684,7 @@
         const art = articleMap[route.slug];
         viewArticle.classList.remove('hidden');
 
-        articleBreadcrumb.innerHTML = `<a href="/" class="hover:text-blue-600">خانه</a> / <a href="/#blog" class="hover:text-blue-600">مقالات</a> / <span>${art.title}</span>`;
+        articleBreadcrumb.innerHTML = `<a href="#/" class="hover:text-blue-600">خانه</a> / <a href="#blog" onclick="event.preventDefault(); goHomeAndScroll('blog')" class="hover:text-blue-600">مقالات</a> / <span>${art.title}</span>`;
         articleTitle.textContent = art.title;
         articleMeta.textContent = `تاریخ انتشار: ${art.date} — نویسنده: نیما فتوت`;
         articleBody.innerHTML = art.body;
@@ -663,7 +692,7 @@
         const t = toolMap[art.toolSlug];
         if (t) {
           articleToolLink.innerHTML = `
-            <a href="/tools/${t.slug}" class="block rounded-2xl border bg-blue-50 p-5 text-center font-bold text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+            <a href="#/tools/${t.slug}" class="block rounded-2xl border bg-blue-50 p-5 text-center font-bold text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
               ${t.icon} استفاده از ابزار: ${t.title}
             </a>
           `;
@@ -675,14 +704,13 @@
         return;
       }
 
-      // صفحه اصلی
       viewHome.classList.remove('hidden');
       updateSEO(null);
       trackEvent('home_view');
     }
 
     window.addEventListener('hashchange', router);
-    window.addEventListener('popstate', router);
+    window.addEventListener('load', router);
     router();
 
     /* ================= تم شب/روز ================= */
@@ -702,7 +730,7 @@
     const qrBtn = document.getElementById('qrBtn');
     const qrResult = document.getElementById('qrResult');
 
-    qrBtn.addEventListener('click', async () => {
+    async function buildQr() {
       let text = qrInput.value.trim();
       if (!text) {
         qrResult.innerHTML = '<p class="text-red-500 text-sm">لطفاً متن یا لینک را وارد کن.</p>';
@@ -715,11 +743,18 @@
       try {
         if (window.QRCode) {
           const temp = document.createElement('div');
-          new QRCode(temp, { text, width: 280, height: 280 });
-          await new Promise(r => setTimeout(r, 120));
+          new QRCode(temp, {
+            text,
+            width: 280,
+            height: 280,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          await new Promise(r => setTimeout(r, 150));
           const canvas = temp.querySelector('canvas');
           const img = temp.querySelector('img');
-          const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+          const dataUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src ? img.src : '');
           if (dataUrl) {
             qrResult.innerHTML = `
               <img src="${dataUrl}" alt="QR Code" class="rounded-xl border dark:border-gray-700" />
@@ -752,7 +787,9 @@
             </a>`;
         }
       }
-    });
+    }
+    qrBtn.addEventListener('click', buildQr);
+    qrInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') buildQr(); });
 
     /* ================= 2) فشرده‌سازی عکس ================= */
     const imgInput = document.getElementById('imgInput');
@@ -823,8 +860,15 @@
     /* ================= 3) PDF به Word ================= */
     let pdfLoaded = false;
     let pdfLoading = false;
-    function ensurePdfLoaded() {
-      if (pdfLoaded || pdfLoading) return;
+    const pdfQueue = [];
+
+    function ensurePdfLoaded(cb) {
+      if (cb) pdfQueue.push(cb);
+      if (pdfLoaded) {
+        flushPdfQueue();
+        return;
+      }
+      if (pdfLoading) return;
       pdfLoading = true;
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
@@ -833,9 +877,17 @@
         pdfLoading = false;
         pdfjsLib.GlobalWorkerOptions.workerSrc =
           'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        flushPdfQueue();
       };
       s.onerror = () => { pdfLoading = false; };
       document.head.appendChild(s);
+    }
+
+    function flushPdfQueue() {
+      while (pdfQueue.length) {
+        const fn = pdfQueue.shift();
+        try { fn(); } catch (e) {}
+      }
     }
 
     const pdfInput = document.getElementById('pdfInput');
@@ -843,55 +895,59 @@
     const pdfStatus = document.getElementById('pdfStatus');
     const pdfResult = document.getElementById('pdfResult');
 
-    pdfBtn.addEventListener('click', async () => {
+    pdfBtn.addEventListener('click', () => {
       const file = pdfInput.files[0];
       if (!file) {
         pdfStatus.textContent = 'اول یک فایل PDF انتخاب کن.';
         return;
       }
       if (!window.pdfjsLib) {
-        pdfStatus.textContent = 'کتابخانه PDF در حال بارگذاری است؛ یک لحظه بعد دوباره امتحان کن.';
-        ensurePdfLoaded();
+        pdfStatus.textContent = 'کتابخانه PDF در حال بارگذاری است؛ لطفاً چند لحظه صبر کن...';
+        ensurePdfLoaded(() => {
+          if (pdfInput.files[0]) pdfBtn.click();
+        });
         return;
       }
 
-      pdfStatus.textContent = 'در حال خواندن PDF...';
-      pdfResult.innerHTML = '';
-      trackEvent('pdf_convert_start');
+      (async () => {
+        pdfStatus.textContent = 'در حال خواندن PDF...';
+        pdfResult.innerHTML = '';
+        trackEvent('pdf_convert_start');
 
-      try {
-        const buffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        try {
+          const buffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
 
-        let htmlContent = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
-          xmlns:w="urn:schemas-microsoft-com:office:word"
-          xmlns="http://www.w3.org/TR/REC-html40">
-          <head><meta charset="utf-8"><title>Converted</title></head>
-          <body dir="rtl" style="font-family: Tahoma, sans-serif;">`;
+          let htmlContent = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:w="urn:schemas-microsoft-com:office:word"
+            xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="utf-8"><title>Converted</title></head>
+            <body dir="rtl" style="font-family: Tahoma, sans-serif;">`;
 
-        for (let i = 1; i <= pdf.numPages; i++) {
-          pdfStatus.textContent = `در حال پردازش صفحه ${i} از ${pdf.numPages}...`;
-          const page = await pdf.getPage(i);
-          const content = await page.getTextContent();
-          const text = content.items.map(it => it.str).join(' ');
-          htmlContent += `<div style="page-break-after:always"><p>${text || '(صفحه بدون متن)'}</p></div>`;
+          for (let i = 1; i <= pdf.numPages; i++) {
+            pdfStatus.textContent = `در حال پردازش صفحه ${i} از ${pdf.numPages}...`;
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            const text = content.items.map(it => it.str).join(' ');
+            htmlContent += `<div style="page-break-after:always"><p>${text || '(صفحه بدون متن)'}</p></div>`;
+          }
+          htmlContent += '</body></html>';
+
+          const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+          const url = URL.createObjectURL(blob);
+
+          pdfStatus.textContent = 'تبدیل با موفقیت انجام شد.';
+          pdfResult.innerHTML = `
+            <a href="${url}" download="converted.doc"
+               class="inline-block rounded-xl bg-green-600 px-5 py-3 text-white hover:bg-green-700">
+              دانلود فایل Word (.doc)
+            </a>`;
+          trackEvent('pdf_convert_done', { pages: pdf.numPages });
+        } catch (err) {
+          console.error(err);
+          pdfStatus.textContent = 'خطا در تبدیل PDF. ممکن است فایل رمزدار یا خراب باشد.';
         }
-        htmlContent += '</body></html>';
-
-        const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-
-        pdfStatus.textContent = 'تبدیل با موفقیت انجام شد.';
-        pdfResult.innerHTML = `
-          <a href="${url}" download="converted.doc"
-             class="inline-block rounded-xl bg-green-600 px-5 py-3 text-white hover:bg-green-700">
-            دانلود فایل Word (.doc)
-          </a>`;
-        trackEvent('pdf_convert_done', { pages: pdf.numPages });
-      } catch (err) {
-        console.error(err);
-        pdfStatus.textContent = 'خطا در تبدیل PDF. ممکن است فایل رمزدار یا خراب باشد.';
-      }
+      })();
     });
 
     /* ================= 4) محاسبه سن ================= */
