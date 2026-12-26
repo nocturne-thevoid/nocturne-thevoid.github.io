@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <title>در حال انتقال...</title>
   <script>
-    var path = location.pathname.replace(/^\/+/, '');
-    location.replace('/#/' + path + location.search + location.hash);
+    (function () {
+      var path = location.pathname.replace(/^\/+|\/+$/g, '');
+      var hash = location.hash ? location.hash : '';
+      if (path && path !== 'index.html' && path !== '404.html') {
+        location.replace('/#/' + path + location.search + hash);
+      } else {
+        location.replace('/#/' + location.search.replace(/^\?\/?/, '') + hash);
+      }
+    })();
   </script>
 </head>
 <body></body>
