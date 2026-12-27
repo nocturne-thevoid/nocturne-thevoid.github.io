@@ -13,41 +13,148 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />
 
-  <!-- آیکن درون‌خطی برای جلوگیری از خطای 404 -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E🧰%3C/text%3E%3C/svg%3E" />
+  <!-- آیکن درون‌خطی -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='white'%3E🧰%3C/text%3E%3C/svg%3E" />
   <meta name="theme-color" content="#2563eb" />
 
-<meta name="google-site-verification" content="-ENSaoWFq9y4grOtIonUGdruQNdPfJ28rGfewo1VDIk" />
+  <!-- کد تأیید گوگل را اگر داری اینجا بگذار -->
+  <!-- <meta name="google-site-verification" content="کد-تایید-گوگل" /> -->
 
-  <!-- Tailwind -->
+  <!-- Tailwind + Dark Mode -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          animation: {
+            'fade-up': 'fadeUp .7s ease both',
+            'float-slow': 'floatSlow 9s ease-in-out infinite alternate',
+            'shine': 'shine 2.8s linear infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            floatSlow: {
+              '0%': { transform: 'translate(0,0) scale(1)' },
+              '100%': { transform: 'translate(24px,20px) scale(1.12)' },
+            },
+            shine: {
+              '0%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            }
+          }
+        }
+      }
+    };
+  </script>
 
   <!-- کتابخانه QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <!-- فونت وزیرمتن -->
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    html { scroll-behavior: smooth; }
     body { font-family: 'Vazirmatn', Tahoma, sans-serif; }
-    .ad-slot {
-      border: 1px dashed #94a3b8;
-      border-radius: 1rem;
-      padding: 1.25rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #64748b;
-      background: rgba(148,163,184,0.06);
+
+    /* پس‌زمینه و نورها */
+    .bg-aurora {
+      position: relative;
+      overflow: hidden;
     }
+    .bg-aurora::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background:
+        radial-gradient(closest-side, rgba(37,99,235,.28), transparent 70%),
+        radial-gradient(closest-side, rgba(6,182,212,.22), transparent 70%);
+      background-size: 60% 60%, 55% 55%;
+      background-position: 15% 10%, 85% 80%;
+      background-repeat: no-repeat;
+      filter: blur(10px);
+      animation: floatSlow 11s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-aurora > * { position: relative; z-index: 1; }
+
+    /* کارت شیشه‌ای */
+    .glass {
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.55);
+    }
+    .dark .glass {
+      background: rgba(17,24,39,.62);
+      border-color: rgba(255,255,255,.08);
+    }
+
+    /* افکت هاور کارت ابزار */
+    .tool-card {
+      transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, border-color .28s ease;
+      will-change: transform;
+    }
+    .tool-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 22px 45px -18px rgba(37,99,235,.45);
+      border-color: rgba(59,130,246,.5);
+    }
+    .tool-card .icon-wrap {
+      transition: transform .3s ease;
+    }
+    .tool-card:hover .icon-wrap {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    /* متن درخشان عنوان */
+    .shine-text {
+      background: linear-gradient(90deg, #1d4ed8, #06b6d4, #2563eb, #1d4ed8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 5s linear infinite;
+    }
+
+    /* نوار متحرک */
     details > summary { list-style: none; cursor: pointer; }
     details > summary::-webkit-details-marker { display: none; }
+    details[open] .plus { transform: rotate(45deg); }
+    .plus { transition: transform .25s ease; }
+
     .article-body p { line-height: 2.1; margin-bottom: 1rem; }
     .article-body h2 { font-size: 1.35rem; font-weight: 800; margin: 1.5rem 0 0.75rem; }
     .article-body ul { list-style: disc; padding-right: 1.5rem; margin-bottom: 1rem; line-height: 2; }
+
+    /* اسکرول‌بار ظریف */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    /* دکمه با افکت درخشش */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      box-shadow: 0 12px 30px -10px rgba(6,182,212,.55);
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -60%;
+      width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+      transform: skewX(-20deg);
+      transition: left .6s ease;
+    }
+    .btn-primary:hover::after { left: 120%; }
   </style>
 
-  <!-- تبدیل ریدایرکت قدیمی به هش -->
   <script>
     (function () {
       if (location.search && location.search.indexOf('?/') === 0) {
@@ -56,26 +163,25 @@
       }
     })();
   </script>
-
   <script id="jsonLd" type="application/ld+json">{}</script>
 </head>
-<body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors">
 
-  <!-- هدر -->
-  <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-900/90">
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-gray-950 dark:text-gray-100 transition-colors">
+
+  <!-- ================= هدر ================= -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 dark:border-gray-800/80 glass">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-      <a href="#/" class="flex items-center gap-2 text-lg font-bold">
-        <span class="text-2xl">🧰</span>
-        <span>دیجی‌ابزار</span>
+      <a href="#/" class="flex items-center gap-2.5 text-lg font-extrabold group">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-xl shadow-lg shadow-blue-500/30 transition-transform group-hover:rotate-6">🧰</span>
+        <span class="bg-gradient-to-l from-blue-700 to-cyan-500 bg-clip-text text-transparent">دیجی‌ابزار</span>
       </a>
 
-      <div class="flex items-center gap-3 md:gap-5 text-sm">
-        <a href="#/" class="hover:text-blue-600">خانه</a>
-        <button type="button" onclick="goHomeAndScroll('support')" class="hover:text-blue-600">حمایت از ما</button>
-        <button type="button" onclick="goHomeAndScroll('blog')" class="hover:text-blue-600">مقالات</button>
-        <button type="button" onclick="goHomeAndScroll('about')" class="hidden sm:inline hover:text-blue-600">درباره ما</button>
+      <div class="flex items-center gap-2 md:gap-4 text-sm font-medium">
+        <a href="#/" class="rounded-xl px-3 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-800 dark:hover:text-blue-300 transition">خانه</a>
+        <button type="button" onclick="goHomeAndScroll('support')" class="rounded-xl px-3 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-800 dark:hover:text-blue-300 transition">حمایت از ما</button>
+        <button type="button" onclick="goHomeAndScroll('blog')" class="rounded-xl px-3 py-2 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-gray-800 dark:hover:text-blue-300 transition">مقالات</button>
         <button id="themeBtn" title="تغییر تم"
-                class="rounded-lg border border-gray-200 px-2 py-1 text-xs dark:border-gray-700">
+                class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-base shadow-sm transition hover:scale-105 dark:border-gray-700 dark:bg-gray-800">
           🌙
         </button>
       </div>
@@ -86,205 +192,256 @@
 
     <!-- ================= صفحه اصلی ================= -->
     <div id="view-home">
-      <section class="bg-gradient-to-b from-blue-50 to-gray-50 py-14 dark:from-gray-900 dark:to-gray-950">
+
+      <!-- Hero -->
+      <section class="bg-aurora py-16 md:py-24">
         <div class="mx-auto max-w-6xl px-4 text-center">
-          <h1 class="mb-4 text-3xl font-extrabold md:text-5xl">
-            ابزارهای آنلاین دیجیتال، <span class="text-blue-600">رایگان</span> و بدون نصب
+          <div class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/70 px-4 py-1.5 text-xs font-bold text-blue-700 shadow-sm dark:border-blue-900 dark:bg-gray-900/70 dark:text-blue-300 animate-fade-up">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+            آنلاین، رایگان و بدون نصب
+          </div>
+
+          <h1 class="mx-auto max-w-3xl text-3xl font-black leading-tight md:text-5xl animate-fade-up">
+            ابزارهای دیجیتال روزمره، <span class="shine-text">سریع و رایگان</span>
           </h1>
-          <p class="mx-auto max-w-2xl leading-8 text-gray-600 dark:text-gray-300 md:text-lg">
-            QR بساز، عکس را فشرده کن، PDF را به Word تبدیل کن، سن و قسط حساب کن — همه در مرورگر خودت و بدون ارسال فایل به سرور.
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 md:text-lg animate-fade-up">
+            QR بساز، عکس را فشرده کن، PDF را به Word تبدیل کن، سن و قسط حساب کن —
+            همه در مرورگر خودت و بدون ارسال فایل به سرور.
           </p>
-          <div class="mx-auto mt-8 max-w-md">
+
+          <div class="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-2xl border border-slate-200 bg-white/85 p-2 shadow-xl shadow-slate-200/50 dark:border-gray-700 dark:bg-gray-900/80 dark:shadow-none animate-fade-up">
             <input id="searchInput" type="search" placeholder="جستجوی ابزار... مثلاً QR یا PDF"
-                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm dark:border-gray-700 dark:bg-gray-900" />
+                   class="w-full bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-slate-400" />
+            <span class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white">جستجو</span>
+          </div>
+
+          <!-- آمار زنده -->
+          <div class="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center">
+            <div class="glass rounded-2xl p-4">
+              <div class="text-2xl font-black text-blue-600">۶</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">ابزار فعال</div>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <div class="text-2xl font-black text-cyan-600">۱۰۰٪</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">رایگان</div>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <div class="text-2xl font-black text-emerald-600">۰</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">فایل آپلودی</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="mx-auto max-w-6xl px-4 pt-6">
-        <div class="ad-slot" data-ad-placement="home-top">
-          جایگاه تبلیغات (یکتانت / ادرو) — کد اسکریپت خود را اینجا قرار دهید
-        </div>
-      </div>
-
       <!-- ابزارها -->
-      <section id="tools" class="mx-auto max-w-6xl px-4 py-10">
-        <h2 class="mb-6 text-xl font-bold">ابزارها</h2>
+      <section id="tools" class="mx-auto max-w-6xl px-4 py-12">
+        <div class="mb-7 flex items-end justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold">ابزارها</h2>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">همه‌چیز برای کارهای کوچک دیجیتال</p>
+          </div>
+        </div>
         <div id="toolGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
 
-      <!-- بخش حمایت مالی (بالا) -->
-      <section id="support" class="mx-auto max-w-4xl px-4 py-6">
-        <div class="rounded-3xl border-2 border-blue-200 bg-gradient-to-l from-blue-50 via-indigo-50 to-white p-6 shadow-sm dark:border-blue-900 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 md:p-8">
-          <div class="mb-4 flex items-center gap-3">
-            <span class="text-3xl">☕❤️</span>
-            <h2 class="text-xl font-extrabold md:text-2xl">از دیجی‌ابزار حمایت کن</h2>
+      <!-- حمایت مالی -->
+      <section id="support" class="mx-auto max-w-4xl px-4 py-8">
+        <div class="glass relative overflow-hidden rounded-3xl p-6 shadow-xl shadow-blue-500/10 md:p-9">
+          <div class="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-cyan-400/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-blue-500/25 blur-3xl"></div>
+
+          <div class="relative">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-2xl shadow-lg shadow-blue-500/30">☕</span>
+              <div>
+                <h2 class="text-xl font-extrabold md:text-2xl">از دیجی‌ابزار حمایت کن</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">ساخته‌شده با ❤️ برای کاربران ایرانی</p>
+              </div>
+            </div>
+
+            <p class="mb-6 leading-8 text-slate-700 dark:text-slate-300">
+              ما سخت تلاش می‌کنیم خدمات را مجانی نگه داریم و قابلیت‌های جدید اضافه کنیم.
+              با حمایت شما ما انرژی می‌گیریم و به کار ادامه می‌دهیم.
+            </p>
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <code id="donateCard" data-card="6219861357639789"
+                    class="flex-1 rounded-2xl border border-blue-200 bg-white/90 px-5 py-4 text-center text-lg font-black tracking-[0.18em] text-blue-700 shadow-sm dark:border-gray-700 dark:bg-gray-800/90 dark:text-blue-300"
+                    style="direction: ltr;">
+                6219 8613 5763 9789
+              </code>
+              <button id="copyCardBtn"
+                      class="btn-primary rounded-2xl px-6 py-4 text-sm font-extrabold text-white transition active:scale-95">
+                کپی شماره کارت
+              </button>
+            </div>
           </div>
-
-          <p class="mb-5 leading-8 text-gray-700 dark:text-gray-300">
-            ما سخت تلاش می‌کنیم خدمات را مجانی نگه داریم و قابلیت‌های جدید اضافه کنیم.
-            با حمایت شما ما انرژی می‌گیریم و به کار ادامه می‌دهیم.
-          </p>
-
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <code id="donateCard" data-card="6219861357639789"
-                  class="rounded-2xl border border-blue-200 bg-white px-5 py-4 text-base font-extrabold tracking-widest text-blue-700 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-blue-300">
-              6219 8613 5763 9789
-            </code>
-            <button id="copyCardBtn"
-                    class="rounded-2xl bg-blue-600 px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-95">
-              کپی شماره کارت
-            </button>
-          </div>
-
-          <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            ممنون از حمایت و همراهی شما 🌹
-          </p>
         </div>
       </section>
 
       <!-- مقالات -->
-      <section id="blog" class="mx-auto max-w-6xl px-4 py-6">
-        <h2 class="mb-6 text-xl font-bold">مقالات آموزشی</h2>
+      <section id="blog" class="mx-auto max-w-6xl px-4 py-10">
+        <div class="mb-7">
+          <h2 class="text-2xl font-extrabold">مقالات آموزشی</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">نکات کاربردی برای استفاده بهتر از ابزارها</p>
+        </div>
         <div id="blogGrid" class="grid grid-cols-1 gap-5 md:grid-cols-3"></div>
       </section>
 
       <!-- مزایا -->
-      <section class="mx-auto max-w-6xl px-4 py-8">
+      <section class="mx-auto max-w-6xl px-4 py-10">
         <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <h3 class="mb-2 font-bold">🔒 حریم خصوصی</h3>
-            <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">پردازش‌ها روی مرورگر خودت انجام می‌شود و فایل‌ها آپلود نمی‌شوند.</p>
+          <div class="glass rounded-2xl p-6 transition hover:-translate-y-1">
+            <div class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-emerald-100 text-xl dark:bg-emerald-900/40">🔒</div>
+            <h3 class="mb-2 font-extrabold">حریم خصوصی کامل</h3>
+            <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">همه پردازش‌ها روی مرورگر خودت انجام می‌شود و هیچ فایلی آپلود نمی‌شود.</p>
           </div>
-          <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <h3 class="mb-2 font-bold">⚡ سریع و رایگان</h3>
-            <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">بدون ثبت‌نام و نصب، همیشه در دسترس.</p>
+          <div class="glass rounded-2xl p-6 transition hover:-translate-y-1">
+            <div class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-blue-100 text-xl dark:bg-blue-900/40">⚡</div>
+            <h3 class="mb-2 font-extrabold">سریع و رایگان</h3>
+            <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">بدون ثبت‌نام و بدون نصب؛ باز کن و استفاده کن.</p>
           </div>
-          <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <h3 class="mb-2 font-bold">📱 موبایل‌پسند</h3>
-            <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">روی گوشی، تبلت و کامپیوتر یکسان کار می‌کند.</p>
+          <div class="glass rounded-2xl p-6 transition hover:-translate-y-1">
+            <div class="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-cyan-100 text-xl dark:bg-cyan-900/40">📱</div>
+            <h3 class="mb-2 font-extrabold">موبایل و دسکتاپ</h3>
+            <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">طراحی واکنش‌گرا برای گوشی، تبلت و کامپیوتر.</p>
           </div>
         </div>
       </section>
 
       <!-- درباره ما -->
-      <section id="about" class="mx-auto max-w-3xl px-4 py-10">
-        <h2 class="mb-4 text-2xl font-extrabold">درباره دیجی‌ابزار</h2>
-        <p class="leading-8 text-gray-700 dark:text-gray-300">
-          دیجی‌ابزار مجموعه‌ای از ابزارهای آنلاین رایگان برای کارهای روزمره دیجیتال است.
-          هدف ما انجام سریع کارهای کوچک، بدون نصب نرم‌افزار و با حفظ حریم خصوصی کاربران است.
-        </p>
+      <section id="about" class="mx-auto max-w-3xl px-4 py-12">
+        <div class="glass rounded-3xl p-7 md:p-9">
+          <h2 class="mb-3 text-2xl font-extrabold">درباره دیجی‌ابزار</h2>
+          <p class="leading-8 text-slate-700 dark:text-slate-300">
+            دیجی‌ابزار مجموعه‌ای از ابزارهای آنلاین رایگان برای کارهای روزمره دیجیتال است.
+            هدف ما انجام سریع کارهای کوچک، بدون نصب نرم‌افزار و با حفظ حریم خصوصی کاربران است.
+          </p>
+        </div>
       </section>
     </div>
 
     <!-- ================= نمای ابزار ================= -->
     <div id="view-tool" class="hidden">
       <div class="mx-auto max-w-4xl px-4 py-8">
-        <nav id="breadcrumb" class="mb-4 text-sm text-gray-500 dark:text-gray-400"></nav>
-        <h1 id="toolTitle" class="mb-2 text-2xl font-extrabold md:text-3xl"></h1>
-        <p id="toolDesc" class="mb-6 text-gray-600 dark:text-gray-300"></p>
+        <nav id="breadcrumb" class="mb-4 text-sm text-slate-500 dark:text-slate-400"></nav>
 
-        <div class="ad-slot mb-6" data-ad-placement="tool-top">
-          جایگاه تبلیغات بالای ابزار — کد یکتانت / ادرو
+        <div class="mb-6 flex items-start gap-4">
+          <div id="toolHeroIcon" class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-3xl text-white shadow-lg shadow-blue-500/30"></div>
+          <div>
+            <h1 id="toolTitle" class="text-2xl font-black md:text-3xl"></h1>
+            <p id="toolDesc" class="mt-1 text-slate-600 dark:text-slate-300"></p>
+          </div>
         </div>
 
-        <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+        <div class="glass rounded-3xl p-6 md:p-7 shadow-xl shadow-slate-200/60 dark:shadow-none">
           <!-- 1) QR -->
           <div class="tool-panel" data-tool="qr">
             <input id="qrInput" type="text" placeholder="https://example.com"
-                   class="w-full rounded-xl border px-4 py-3 dark:border-gray-700 dark:bg-gray-800" />
-            <button id="qrBtn" class="mt-4 rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">بساز</button>
+                   class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-800" />
+            <button id="qrBtn" class="btn-primary mt-4 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">بساز</button>
             <div id="qrResult" class="mt-6 flex flex-col items-center"></div>
           </div>
 
           <!-- 2) فشرده‌سازی عکس -->
           <div class="tool-panel hidden" data-tool="image">
-            <input id="imgInput" type="file" accept="image/*" class="mb-4 block w-full text-sm" />
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <label class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center transition hover:border-blue-400 hover:bg-blue-50/40 dark:border-gray-700 dark:bg-gray-800/40 dark:hover:border-blue-600">
+              <span class="text-3xl">🖼️</span>
+              <span class="mt-2 text-sm font-bold">عکس را انتخاب کن</span>
+              <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">JPG / PNG</span>
+              <input id="imgInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <p id="imgFileName" class="mt-3 text-xs text-slate-500 dark:text-slate-400"></p>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
               <label class="block text-sm">کیفیت (<span id="qualityLabel">70</span>٪)
-                <input id="imgQuality" type="range" min="10" max="100" value="70" class="mt-2 w-full" />
+                <input id="imgQuality" type="range" min="10" max="100" value="70" class="mt-3 w-full accent-blue-600" />
               </label>
               <label class="block text-sm">حداکثر عرض (پیکسل)
                 <input id="imgMaxWidth" type="number" value="1920" min="100"
-                       class="mt-2 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800" />
               </label>
               <label class="block text-sm">فرمت خروجی
-                <select id="imgFormat" class="mt-2 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
+                <select id="imgFormat" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800">
                   <option value="image/jpeg">JPEG (سبک‌تر)</option>
                   <option value="image/png">PNG (با شفافیت)</option>
                 </select>
               </label>
             </div>
-            <button id="imgBtn" class="mt-5 rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">فشرده کن</button>
+            <button id="imgBtn" class="btn-primary mt-5 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">فشرده کن</button>
             <div id="imgResult" class="mt-6 text-sm"></div>
           </div>
 
           <!-- 3) PDF به Word -->
           <div class="tool-panel hidden" data-tool="pdf">
-            <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">فایل PDF متنی را انتخاب کن. (PDFهای اسکن‌شده تصویری پشتیبانی نمی‌شوند.)</p>
-            <input id="pdfInput" type="file" accept=".pdf" class="mb-4 block w-full text-sm" />
-            <button id="pdfBtn" class="rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">تبدیل کن</button>
-            <p id="pdfStatus" class="mt-4 text-sm text-gray-600 dark:text-gray-300"></p>
+            <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">فایل PDF متنی را انتخاب کن. (PDFهای اسکن‌شده تصویری پشتیبانی نمی‌شوند.)</p>
+            <label class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center transition hover:border-blue-400 hover:bg-blue-50/40 dark:border-gray-700 dark:bg-gray-800/40 dark:hover:border-blue-600">
+              <span class="text-3xl">📄</span>
+              <span class="mt-2 text-sm font-bold">فایل PDF را انتخاب کن</span>
+              <input id="pdfInput" type="file" accept=".pdf" class="hidden" />
+            </label>
+            <p id="pdfFileName" class="mt-3 text-xs text-slate-500 dark:text-slate-400"></p>
+
+            <button id="pdfBtn" class="btn-primary mt-5 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">تبدیل کن</button>
+            <p id="pdfStatus" class="mt-4 text-sm text-slate-600 dark:text-slate-300"></p>
             <div id="pdfResult" class="mt-4"></div>
           </div>
 
           <!-- 4) محاسبه سن -->
           <div class="tool-panel hidden" data-tool="age">
-            <input id="birthDate" type="date" class="rounded-xl border px-4 py-3 dark:border-gray-700 dark:bg-gray-800" />
-            <button id="ageBtn" class="mr-2 rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">محاسبه</button>
-            <div id="ageResult" class="mt-6 text-lg font-bold text-blue-700 dark:text-blue-400"></div>
+            <input id="birthDate" type="date"
+                   class="rounded-2xl border border-slate-200 px-4 py-3 dark:border-gray-700 dark:bg-gray-800" />
+            <button id="ageBtn" class="btn-primary mr-2 rounded-2xl px-7 py-3 text-sm font-extrabold text-white">محاسبه</button>
+            <div id="ageResult" class="mt-6 rounded-2xl bg-blue-50 p-4 text-lg font-black text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"></div>
           </div>
 
           <!-- 5) محاسبه قسط -->
           <div class="tool-panel hidden" data-tool="loan">
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
               <label class="text-sm">مبلغ وام (تومان)
-                <input id="loanAmount" type="number" value="10000000" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800" />
+                <input id="loanAmount" type="number" value="10000000" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800" />
               </label>
               <label class="text-sm">نرخ سود سالانه (٪)
-                <input id="loanRate" type="number" value="18" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800" />
+                <input id="loanRate" type="number" value="18" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800" />
               </label>
               <label class="text-sm">مدت (ماه)
-                <input id="loanMonths" type="number" value="12" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800" />
+                <input id="loanMonths" type="number" value="12" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800" />
               </label>
             </div>
-            <button id="loanBtn" class="mt-5 rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">محاسبه قسط</button>
-            <div id="loanResult" class="mt-6 text-lg font-bold text-blue-700 dark:text-blue-400"></div>
+            <button id="loanBtn" class="btn-primary mt-5 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">محاسبه قسط</button>
+            <div id="loanResult" class="mt-6 rounded-2xl bg-emerald-50 p-4 text-lg font-black text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"></div>
           </div>
 
           <!-- 6) مبدل واحد -->
           <div class="tool-panel hidden" data-tool="unit">
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
               <label class="text-sm">دسته
-                <select id="unitType" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
+                <select id="unitType" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800">
                   <option value="length">طول</option>
                   <option value="weight">وزن</option>
                   <option value="temp">دما</option>
                 </select>
               </label>
               <label class="text-sm">مقدار
-                <input id="unitValue" type="number" value="1" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800" />
+                <input id="unitValue" type="number" value="1" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800" />
               </label>
               <label class="text-sm">از واحد
-                <select id="unitFrom" class="mt-1 w-full rounded-lg border px-3 py-2 dark:border-gray-700 dark:bg-gray-800"></select>
+                <select id="unitFrom" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 dark:border-gray-700 dark:bg-gray-800"></select>
               </label>
             </div>
-            <button id="unitBtn" class="mt-5 rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">تبدیل کن</button>
+            <button id="unitBtn" class="btn-primary mt-5 rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">تبدیل کن</button>
             <div id="unitResult" class="mt-6 grid grid-cols-1 gap-2 text-sm md:grid-cols-3"></div>
           </div>
         </div>
 
-        <div class="ad-slot mt-6" data-ad-placement="tool-bottom">
-          جایگاه تبلیغات پایین ابزار — کد یکتانت / ادرو
-        </div>
-
         <section class="mt-10">
-          <h2 class="mb-4 text-xl font-bold">سوالات متداول</h2>
+          <h2 class="mb-4 text-xl font-extrabold">سوالات متداول</h2>
           <div id="faqContainer" class="space-y-3"></div>
         </section>
 
         <section class="mt-10">
-          <h2 class="mb-4 text-xl font-bold">ابزارهای دیگر</h2>
+          <h2 class="mb-4 text-xl font-extrabold">ابزارهای دیگر</h2>
           <div id="relatedTools" class="grid grid-cols-1 gap-4 sm:grid-cols-3"></div>
         </section>
       </div>
@@ -293,13 +450,11 @@
     <!-- ================= نمای مقاله ================= -->
     <div id="view-article" class="hidden">
       <div class="mx-auto max-w-3xl px-4 py-8">
-        <nav id="articleBreadcrumb" class="mb-4 text-sm text-gray-500 dark:text-gray-400"></nav>
-        <h1 id="articleTitle" class="mb-3 text-2xl font-extrabold md:text-3xl"></h1>
-        <p id="articleMeta" class="mb-6 text-xs text-gray-500 dark:text-gray-400"></p>
+        <nav id="articleBreadcrumb" class="mb-4 text-sm text-slate-500 dark:text-slate-400"></nav>
+        <h1 id="articleTitle" class="mb-3 text-2xl font-black md:text-3xl"></h1>
+        <p id="articleMeta" class="mb-6 text-xs text-slate-500 dark:text-slate-400"></p>
 
-        <div class="ad-slot mb-6">جایگاه تبلیغات داخل مقاله</div>
-
-        <article id="articleBody" class="article-body rounded-2xl border bg-white p-6 text-gray-800 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200"></article>
+        <article id="articleBody" class="article-body glass rounded-3xl p-6 text-slate-800 dark:text-slate-200 md:p-8"></article>
 
         <div id="articleToolLink" class="mt-8"></div>
       </div>
@@ -307,8 +462,8 @@
 
   </main>
 
-  <footer class="mt-10 border-t border-gray-200 py-8 text-center text-sm text-gray-500 dark:border-gray-800">
-    <p>© <span id="year"></span> دیجی‌ابزار — همه حقوق محفوظ است.</p>
+  <footer class="mt-10 border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-gray-800">
+    <p>© <span id="year"></span> دیجی‌ابزار — ساخته‌شده توسط نیما فتوت</p>
   </footer>
 
   <script>
@@ -323,6 +478,7 @@
     const TOOLS = [
       {
         slug: 'qr', icon: '🔳', title: 'تولید QR کد',
+        gradient: 'from-blue-600 to-cyan-500',
         seoTitle: 'تولید QR کد آنلاین رایگان | دیجی‌ابزار',
         desc: 'لینک یا متن خود را به QR کد تبدیل و به‌صورت PNG دانلود کن.',
         keywords: 'qr کد, تولید qr, qr آنلاین',
@@ -333,6 +489,7 @@
       },
       {
         slug: 'image', icon: '🗜️', title: 'فشرده‌سازی عکس',
+        gradient: 'from-emerald-600 to-teal-500',
         seoTitle: 'فشرده‌سازی عکس آنلاین بدون افت کیفیت | دیجی‌ابزار',
         desc: 'حجم عکس‌های JPG و PNG را در مرورگر خودت کم کن، بدون آپلود به سرور.',
         keywords: 'فشرده سازی عکس, کاهش حجم عکس, کم کردن حجم تصویر',
@@ -343,6 +500,7 @@
       },
       {
         slug: 'pdf', icon: '📄', title: 'تبدیل PDF به Word',
+        gradient: 'from-rose-600 to-orange-500',
         seoTitle: 'تبدیل PDF به Word آنلاین رایگان | دیجی‌ابزار',
         desc: 'متن PDF را استخراج و به فایل قابل ویرایش Word (doc.) تبدیل کن.',
         keywords: 'تبدیل pdf به word, pdf به ورد, تبدیل پی دی اف به ورد',
@@ -353,6 +511,7 @@
       },
       {
         slug: 'age', icon: '🎂', title: 'محاسبه‌گر سن',
+        gradient: 'from-violet-600 to-fuchsia-500',
         seoTitle: 'محاسبه سن دقیق آنلاین | دیجی‌ابزار',
         desc: 'سن دقیق خود را به سال، ماه و روز محاسبه کن.',
         keywords: 'محاسبه سن, محاسبه گر سن, سن دقیق',
@@ -363,6 +522,7 @@
       },
       {
         slug: 'loan', icon: '💰', title: 'محاسبه‌گر قسط وام',
+        gradient: 'from-amber-500 to-yellow-400',
         seoTitle: 'محاسبه قسط وام آنلاین | دیجی‌ابزار',
         desc: 'مبلغ قسط ماهانه، مجموع پرداختی و سود کل وام را حساب کن.',
         keywords: 'محاسبه قسط وام, ماشین حساب وام, سود وام',
@@ -373,6 +533,7 @@
       },
       {
         slug: 'unit', icon: '📐', title: 'مبدل واحد',
+        gradient: 'from-sky-600 to-indigo-500',
         seoTitle: 'مبدل واحد طول وزن دما | دیجی‌ابزار',
         desc: 'تبدیل آنلاین واحدهای طول، وزن و دما به‌صورت لحظه‌ای.',
         keywords: 'مبدل واحد, تبدیل متر به فوت, تبدیل کیلو به پوند, تبدیل سلسیوس به فارنهایت',
@@ -383,7 +544,6 @@
       }
     ];
 
-    /* ================= دیتای مقالات ================= */
     const ARTICLES = [
       {
         slug: 'qr-guide',
@@ -402,12 +562,12 @@
             <li>اشتراک‌گذاری شماره وای‌فای مهمان بدون گفتن رمز</li>
           </ul>
           <h2>چطور در دیجی‌ابزار QR بسازیم؟</h2>
-          <p>کافی است وارد صفحه <a href="#/tools/qr" class="text-blue-600 underline">تولید QR کد</a> شوی، لینک یا متن را وارد کنی و دکمه بساز را بزنی. سپس تصویر PNG را دانلود کن و در طراحی خودت استفاده کن.</p>
+          <p>کافی است وارد صفحه <a href="#/tools/qr" class="text-blue-600 underline">تولید QR کد</a> شوی، لینک یا متن را وارد کنی و دکمه بساز را بزنی.</p>
           <h2>نکات مهم برای اسکن راحت</h2>
           <ul>
             <li>QR را روی پس‌زمینه سفید یا روشن قرار بده تا کنتراست کافی داشته باشد.</li>
-            <li>حاشیه سفید دور QR را حذف نکن (حداقل چند پیکسل حاشیه لازم است).</li>
-            <li>اندازه QR در چاپ نباید خیلی کوچک باشد؛ حداقل ۲×۲ سانتی‌متر توصیه می‌شود.</li>
+            <li>حاشیه سفید دور QR را حذف نکن.</li>
+            <li>اندازه QR در چاپ حداقل ۲×۲ سانتی‌متر باشد.</li>
           </ul>
         `
       },
@@ -420,13 +580,13 @@
         seoTitle: 'آموزش کاهش حجم عکس بدون افت کیفیت | دیجی‌ابزار',
         seoDesc: 'راهنمای فشرده‌سازی عکس آنلاین، انتخاب کیفیت و فرمت مناسب JPG یا PNG برای کاهش حجم.',
         body: `
-          <p>حجم زیاد عکس باعث کندی سایت، رد شدن پیوست ایمیل و مصرف اینترنت می‌شود. خوشبختانه با چند تنظیم ساده می‌توان حجم عکس را تا ۷۰٪ کم کرد بدون اینکه چشم انسان تفاوت را ببیند.</p>
+          <p>حجم زیاد عکس باعث کندی سایت، رد شدن پیوست ایمیل و مصرف اینترنت می‌شود. با چند تنظیم ساده می‌توان حجم عکس را تا ۷۰٪ کم کرد بدون اینکه چشم انسان تفاوت را ببیند.</p>
           <h2>JPEG یا PNG؟</h2>
-          <p>برای عکس‌های واقعی (پرتره، طبیعت، محصول) فرمت JPEG بهینه‌تر است. اگر شفافیت (Transparency) یا متن و لوگو داری، PNG بهتر است.</p>
+          <p>برای عکس‌های واقعی فرمت JPEG بهینه‌تر است. اگر شفافیت یا متن و لوگو داری، PNG بهتر است.</p>
           <h2>کیفیت چند درصد مناسب است؟</h2>
-          <p>برای وب، کیفیت ۷۰ تا ۸۰ درصد معمولاً بهترین تعادل بین حجم و کیفیت است. برای چاپ، بالاتر بگذار.</p>
+          <p>برای وب، کیفیت ۷۰ تا ۸۰ درصد معمولاً بهترین تعادل است.</p>
           <h2>ابزار آنلاین دیجی‌ابزار</h2>
-          <p>در صفحه <a href="#/tools/image" class="text-blue-600 underline">فشرده‌سازی عکس</a> فایل را انتخاب کن، کیفیت و حداکثر عرض را تنظیم کن و نسخه سبک‌تر را دانلود کن. همه پردازش‌ها در مرورگر خودت انجام می‌شود.</p>
+          <p>در صفحه <a href="#/tools/image" class="text-blue-600 underline">فشرده‌سازی عکس</a> فایل را انتخاب کن و نسخه سبک‌تر را دانلود کن.</p>
         `
       },
       {
@@ -436,15 +596,13 @@
         date: '۱۴۰۳/۰۱/۲۵',
         toolSlug: 'pdf',
         seoTitle: 'آموزش تبدیل PDF به Word فارسی آنلاین | دیجی‌ابزار',
-        seoDesc: 'راهنمای تبدیل PDF متنی به Word با ابزار آنلاین رایگان و نکات مربوط به فونت فارسی و PDFهای اسکن‌شده.',
+        seoDesc: 'راهنمای تبدیل PDF متنی به Word با ابزار آنلاین رایگان و نکات مربوط به فونت فارسی.',
         body: `
-          <p>بسیاری از قراردادها، جزوه‌ها و مقالات به‌صورت PDF دریافت می‌شوند اما برای ویرایش به Word نیاز داریم. ابزار آنلاین دیجی‌ابزار متن PDF را استخراج کرده و فایل Word می‌سازد.</p>
+          <p>بسیاری از قراردادها و جزوه‌ها به‌صورت PDF دریافت می‌شوند اما برای ویرایش به Word نیاز داریم.</p>
           <h2>PDF متنی یا اسکن‌شده؟</h2>
-          <p>اگر متن PDF قابل انتخاب با ماوس باشد، متنی است و ابزار ما آن را تبدیل می‌کند. اگر عکس صفحه باشد، نیاز به OCR دارد و خروجی این ابزار برای آن مناسب نیست.</p>
-          <h2>چرا فونت فارسی ممکن است جابه‌جا شود؟</h2>
-          <p>در PDF راست‌به‌چپ، ترتیب حروف گاهی به‌صورت بصری ذخیره می‌شود. بعد از تبدیل، در Word فونت را به یک فونت فارسی مثل B Nazanin یا Vazirmatn تغییر بده تا چیدمان مرتب شود.</p>
+          <p>اگر متن PDF قابل انتخاب با ماوس باشد، متنی است و ابزار ما آن را تبدیل می‌کند.</p>
           <h2>استفاده از ابزار</h2>
-          <p>وارد صفحه <a href="#/tools/pdf" class="text-blue-600 underline">تبدیل PDF به Word</a> شو، فایل را انتخاب کن و فایل Word را دانلود کن. هیچ فایلی به سرور ارسال نمی‌شود.</p>
+          <p>وارد صفحه <a href="#/tools/pdf" class="text-blue-600 underline">تبدیل PDF به Word</a> شو و فایل Word را دانلود کن.</p>
         `
       }
     ];
@@ -459,27 +617,36 @@
 
     function renderTools(list) {
       if (!list.length) {
-        toolGrid.innerHTML = '<p class="col-span-full text-sm text-gray-500">ابزاری با این عنوان پیدا نشد.</p>';
+        toolGrid.innerHTML = '<p class="col-span-full text-sm text-slate-500">ابزاری با این عنوان پیدا نشد.</p>';
         return;
       }
-      toolGrid.innerHTML = list.map(t => `
-        <a href="#/tools/${t.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+      toolGrid.innerHTML = list.map((t, i) => `
+        <a href="#/tools/${t.slug}"
+           style="animation-delay:${i * 70}ms"
+           class="tool-card animate-fade-up block rounded-3xl border border-slate-200 bg-white/90 p-6 dark:border-gray-800 dark:bg-gray-900/80">
           <div class="mb-4 flex items-start justify-between">
-            <span class="text-3xl">${t.icon}</span>
-            <span class="rounded-full bg-green-50 px-2 py-1 text-xs text-green-700 dark:bg-green-900/40 dark:text-green-300">فعال</span>
+            <span class="icon-wrap grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${t.gradient} text-2xl text-white shadow-lg">${t.icon}</span>
+            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">رایگان</span>
           </div>
-          <h3 class="mb-2 font-bold">${t.title}</h3>
-          <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">${t.desc}</p>
+          <h3 class="mb-2 text-lg font-extrabold">${t.title}</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">${t.desc}</p>
+          <div class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 dark:text-blue-400">
+            استفاده کن <span aria-hidden="true">←</span>
+          </div>
         </a>
       `).join('');
     }
 
     function renderArticles() {
-      blogGrid.innerHTML = ARTICLES.map(a => `
-        <a href="#/blog/${a.slug}" class="block rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
-          <div class="mb-3 text-xs text-gray-500 dark:text-gray-400">${a.date}</div>
-          <h3 class="mb-2 font-bold">${a.title}</h3>
-          <p class="text-sm leading-7 text-gray-600 dark:text-gray-300">${a.excerpt}</p>
+      blogGrid.innerHTML = ARTICLES.map((a, i) => `
+        <a href="#/blog/${a.slug}"
+           style="animation-delay:${i * 80}ms"
+           class="tool-card animate-fade-up block rounded-3xl border border-slate-200 bg-white/90 p-6 dark:border-gray-800 dark:bg-gray-900/80">
+          <div class="mb-3 inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span class="rounded-full bg-slate-100 px-2 py-0.5 dark:bg-gray-800">${a.date}</span>
+          </div>
+          <h3 class="mb-2 text-base font-extrabold">${a.title}</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">${a.excerpt}</p>
         </a>
       `).join('');
     }
@@ -498,7 +665,7 @@
       renderTools(filtered);
     });
 
-    /* ================= پیمایش به بخش‌های صفحه اصلی ================= */
+    /* ================= پیمایش ================= */
     function goHomeAndScroll(id) {
       const doScroll = () => {
         const el = document.getElementById(id);
@@ -619,6 +786,7 @@
     const breadcrumb = document.getElementById('breadcrumb');
     const toolTitle = document.getElementById('toolTitle');
     const toolDesc = document.getElementById('toolDesc');
+    const toolHeroIcon = document.getElementById('toolHeroIcon');
     const faqContainer = document.getElementById('faqContainer');
     const relatedTools = document.getElementById('relatedTools');
 
@@ -652,26 +820,29 @@
         breadcrumb.innerHTML = `<a href="#/" class="hover:text-blue-600">خانه</a> / <span>${tool.title}</span>`;
         toolTitle.textContent = tool.title;
         toolDesc.textContent = tool.desc;
+        toolHeroIcon.textContent = tool.icon;
+        toolHeroIcon.className = `grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${tool.gradient} text-3xl text-white shadow-lg`;
 
         document.querySelectorAll('.tool-panel').forEach(p => {
           p.classList.toggle('hidden', p.dataset.tool !== route.slug);
         });
 
         faqContainer.innerHTML = tool.faqs.map(([q, a]) => `
-          <details class="rounded-xl border bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
-            <summary class="flex items-center justify-between font-bold">
-              <span>${q}</span><span class="text-blue-600">+</span>
+          <details class="glass rounded-2xl p-4">
+            <summary class="flex items-center justify-between font-extrabold">
+              <span>${q}</span>
+              <span class="plus text-xl text-blue-600 dark:text-blue-400">+</span>
             </summary>
-            <p class="mt-3 text-sm leading-7 text-gray-600 dark:text-gray-300">${a}</p>
+            <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">${a}</p>
           </details>
         `).join('');
 
         const others = TOOLS.filter(t => t.slug !== route.slug).slice(0, 3);
         relatedTools.innerHTML = others.map(t => `
-          <a href="#/tools/${t.slug}" class="block rounded-xl border bg-white p-4 text-sm hover:shadow dark:border-gray-800 dark:bg-gray-900">
-            <span class="text-xl">${t.icon}</span>
-            <div class="mt-2 font-bold">${t.title}</div>
-            <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">${t.desc}</div>
+          <a href="#/tools/${t.slug}" class="glass block rounded-2xl p-5 text-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${t.gradient} text-xl text-white">${t.icon}</span>
+            <div class="mt-3 font-extrabold">${t.title}</div>
+            <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">${t.desc}</div>
           </a>
         `).join('');
 
@@ -694,7 +865,7 @@
         const t = toolMap[art.toolSlug];
         if (t) {
           articleToolLink.innerHTML = `
-            <a href="#/tools/${t.slug}" class="block rounded-2xl border bg-blue-50 p-5 text-center font-bold text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300">
+            <a href="#/tools/${t.slug}" class="glass block rounded-3xl p-6 text-center font-extrabold text-blue-700 transition hover:-translate-y-1 hover:shadow-lg dark:text-blue-300">
               ${t.icon} استفاده از ابزار: ${t.title}
             </a>
           `;
@@ -739,7 +910,7 @@
         return;
       }
       text = text.replace(/\/$/, '');
-      qrResult.innerHTML = '<p class="text-sm text-gray-500">در حال ساخت...</p>';
+      qrResult.innerHTML = '<p class="text-sm text-slate-500">در حال ساخت...</p>';
       trackEvent('qr_generate');
 
       try {
@@ -749,7 +920,7 @@
             text,
             width: 280,
             height: 280,
-            colorDark: '#000000',
+            colorDark: '#0f172a',
             colorLight: '#ffffff',
             correctLevel: QRCode.CorrectLevel.M
           });
@@ -759,9 +930,11 @@
           const dataUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src ? img.src : '');
           if (dataUrl) {
             qrResult.innerHTML = `
-              <img src="${dataUrl}" alt="QR Code" class="rounded-xl border dark:border-gray-700" />
+              <div class="rounded-3xl bg-white p-4 shadow-xl">
+                <img src="${dataUrl}" alt="QR Code" class="rounded-2xl" />
+              </div>
               <a href="${dataUrl}" download="qrcode.png"
-                 class="mt-4 rounded-xl bg-green-600 px-4 py-2 text-sm text-white hover:bg-green-700">
+                 class="btn-primary mt-4 rounded-2xl px-6 py-3 text-sm font-extrabold text-white">
                 دانلود PNG
               </a>`;
             return;
@@ -775,16 +948,20 @@
           const blob = await resp.blob();
           const blobUrl = URL.createObjectURL(blob);
           qrResult.innerHTML = `
-            <img src="${blobUrl}" alt="QR Code" class="rounded-xl border dark:border-gray-700" />
+            <div class="rounded-3xl bg-white p-4 shadow-xl">
+              <img src="${blobUrl}" alt="QR Code" class="rounded-2xl" />
+            </div>
             <a href="${blobUrl}" download="qrcode.png"
-               class="mt-4 rounded-xl bg-green-600 px-4 py-2 text-sm text-white hover:bg-green-700">
+               class="btn-primary mt-4 rounded-2xl px-6 py-3 text-sm font-extrabold text-white">
               دانلود PNG
             </a>`;
         } catch {
           qrResult.innerHTML = `
-            <img src="${apiUrl}" alt="QR Code" class="rounded-xl border dark:border-gray-700" />
+            <div class="rounded-3xl bg-white p-4 shadow-xl">
+              <img src="${apiUrl}" alt="QR Code" class="rounded-2xl" />
+            </div>
             <a href="${apiUrl}" target="_blank" rel="noopener"
-               class="mt-4 rounded-xl bg-green-600 px-4 py-2 text-sm text-white hover:bg-green-700">
+               class="btn-primary mt-4 rounded-2xl px-6 py-3 text-sm font-extrabold text-white">
               باز کردن تصویر
             </a>`;
         }
@@ -795,6 +972,7 @@
 
     /* ================= 2) فشرده‌سازی عکس ================= */
     const imgInput = document.getElementById('imgInput');
+    const imgFileName = document.getElementById('imgFileName');
     const imgQuality = document.getElementById('imgQuality');
     const qualityLabel = document.getElementById('qualityLabel');
     const imgMaxWidth = document.getElementById('imgMaxWidth');
@@ -802,6 +980,9 @@
     const imgBtn = document.getElementById('imgBtn');
     const imgResult = document.getElementById('imgResult');
 
+    imgInput.addEventListener('change', () => {
+      imgFileName.textContent = imgInput.files[0] ? `فایل انتخاب‌شده: ${imgInput.files[0].name}` : '';
+    });
     imgQuality.addEventListener('input', () => {
       qualityLabel.textContent = imgQuality.value;
     });
@@ -845,12 +1026,14 @@
             const ext = mime === 'image/png' ? 'png' : 'jpg';
 
             imgResult.innerHTML = `
-              <p class="mb-3">حجم اصلی: <b>${origKB} KB</b> ← حجم جدید: <b class="text-green-700">${newKB} KB</b> (${saved}٪ کاهش)</p>
-              <img src="${url}" class="mb-4 max-h-64 rounded-xl border dark:border-gray-700" />
-              <a href="${url}" download="compressed.${ext}"
-                 class="inline-block rounded-xl bg-green-600 px-4 py-2 text-white hover:bg-green-700">
-                دانلود عکس فشرده
-              </a>`;
+              <div class="rounded-2xl bg-emerald-50 p-4 dark:bg-emerald-950/30">
+                <p class="mb-3 text-sm">حجم اصلی: <b>${origKB} KB</b> ← حجم جدید: <b class="text-emerald-700 dark:text-emerald-300">${newKB} KB</b> (${saved}٪ کاهش)</p>
+                <img src="${url}" class="mb-4 max-h-64 rounded-2xl border dark:border-gray-700" />
+                <a href="${url}" download="compressed.${ext}"
+                   class="btn-primary inline-block rounded-2xl px-6 py-3 text-sm font-extrabold text-white">
+                  دانلود عکس فشرده
+                </a>
+              </div>`;
             trackEvent('image_compress_done', { saved_percent: Number(saved) });
           }, mime, quality);
         };
@@ -893,9 +1076,14 @@
     }
 
     const pdfInput = document.getElementById('pdfInput');
+    const pdfFileName = document.getElementById('pdfFileName');
     const pdfBtn = document.getElementById('pdfBtn');
     const pdfStatus = document.getElementById('pdfStatus');
     const pdfResult = document.getElementById('pdfResult');
+
+    pdfInput.addEventListener('change', () => {
+      pdfFileName.textContent = pdfInput.files[0] ? `فایل انتخاب‌شده: ${pdfInput.files[0].name}` : '';
+    });
 
     pdfBtn.addEventListener('click', () => {
       const file = pdfInput.files[0];
@@ -941,7 +1129,7 @@
           pdfStatus.textContent = 'تبدیل با موفقیت انجام شد.';
           pdfResult.innerHTML = `
             <a href="${url}" download="converted.doc"
-               class="inline-block rounded-xl bg-green-600 px-5 py-3 text-white hover:bg-green-700">
+               class="btn-primary inline-block rounded-2xl px-7 py-3.5 text-sm font-extrabold text-white">
               دانلود فایل Word (.doc)
             </a>`;
           trackEvent('pdf_convert_done', { pages: pdf.numPages });
@@ -1004,7 +1192,7 @@
       const totalInterest = totalPay - P;
 
       loanResult.innerHTML = `
-        قسط ماهانه: <span class="text-green-700 dark:text-green-400">${Math.round(monthly).toLocaleString('fa-IR')} تومان</span><br>
+        قسط ماهانه: <span class="text-emerald-700 dark:text-emerald-300">${Math.round(monthly).toLocaleString('fa-IR')} تومان</span><br>
         مجموع پرداختی: ${Math.round(totalPay).toLocaleString('fa-IR')} تومان<br>
         سود کل: ${Math.round(totalInterest).toLocaleString('fa-IR')} تومان`;
       trackEvent('loan_calc');
@@ -1065,9 +1253,9 @@
         const f = c * 9 / 5 + 32;
         const k = c + 273.15;
         unitResult.innerHTML = `
-          <div class="rounded-xl bg-gray-100 p-3 dark:bg-gray-800">سلسیوس: <b>${c.toFixed(2)} °C</b></div>
-          <div class="rounded-xl bg-gray-100 p-3 dark:bg-gray-800">فارنهایت: <b>${f.toFixed(2)} °F</b></div>
-          <div class="rounded-xl bg-gray-100 p-3 dark:bg-gray-800">کلوین: <b>${k.toFixed(2)} K</b></div>`;
+          <div class="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/40">سلسیوس: <b>${c.toFixed(2)} °C</b></div>
+          <div class="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/40">فارنهایت: <b>${f.toFixed(2)} °F</b></div>
+          <div class="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/40">کلوین: <b>${k.toFixed(2)} K</b></div>`;
         return;
       }
 
@@ -1075,7 +1263,7 @@
       Object.entries(units[type]).forEach(([key, u]) => {
         const converted = baseVal / u.factor;
         unitResult.innerHTML += `
-          <div class="rounded-xl bg-gray-100 p-3 dark:bg-gray-800">${u.label}: <b>${converted.toLocaleString('fa-IR', { maximumFractionDigits: 4 })}</b></div>`;
+          <div class="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/40">${u.label}: <b>${converted.toLocaleString('fa-IR', { maximumFractionDigits: 4 })}</b></div>`;
       });
     });
   </script>
